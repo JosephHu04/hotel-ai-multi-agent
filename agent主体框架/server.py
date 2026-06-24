@@ -11,11 +11,13 @@
     DELETE /api/sessions/{id}    — 清除会话（退房）
 """
 import os
-import logging
+import logging, time, json
 from contextlib import asynccontextmanager
+from collections import deque
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, Field
 
 from room_service_agent import invoke_agent, invoke_agent_structured, clear_session
@@ -30,6 +32,19 @@ logging.basicConfig(
     datefmt="%Y-%m-%d %H:%M:%S",
 )
 logger = logging.getLogger("HotelServer")
+
+# 最近 50 条调用日志（供监控面板读取）
+recent_logs = deque(maxlen=200)
+
+def _add_log(session_id, message, reply, tool_count, elapsed):
+    recent_logs.append({
+        "time": time.strftime("%H:%M:%S"),
+        "session": session_id,
+        "input": message[:60],
+        "reply": reply[:60],
+        "tools": tool_count,
+        "elapsed": f"{elapsed:.1f}s",
+    })
 
 # ==========================================
 # 数据模型
@@ -104,6 +119,7 @@ async def chat(request: ChatRequest):
     """
     logger.info("会话[%s] 收到: %s", request.session_id, request.message[:100])
 
+    t0 = time.time()
     try:
         structured = invoke_agent_structured(
             message=request.message,
@@ -112,12 +128,62 @@ async def chat(request: ChatRequest):
     except Exception as e:
         logger.error("会话[%s] 处理失败: %s", request.session_id, str(e))
         raise HTTPException(status_code=500, detail="内部处理错误，请稍后重试")
+    elapsed = time.time() - t0
+
+    _add_log(request.session_id, request.message,
+             structured.get("response_text", ""),
+             len(structured.get("tool_calls", [])), elapsed)
 
     return ChatResponse(
         response=structured.get("response_text", ""),
         session_id=request.session_id,
         tool_calls=structured.get("tool_calls", []),
     )
+
+
+@app.get("/monitor", response_class=HTMLResponse)
+async def monitor_page():
+    """实时监控面板"""
+    monitor_path = os.path.join(os.path.dirname(__file__), "..", "ui界面文件", "monitor.html")
+    if os.path.exists(monitor_path):
+        with open(monitor_path, "r", encoding="utf-8") as f:
+            return f.read()
+    return "<h1>监控页面未找到</h1>"
+
+
+@app.get("/chat", response_class=HTMLResponse)
+async def chat_page():
+    """聊天界面"""
+    chat_path = os.path.join(os.path.dirname(__file__), "..", "ui界面文件", "chat_ui.html")
+    if os.path.exists(chat_path):
+        with open(chat_path, "r", encoding="utf-8") as f:
+            return f.read()
+    return "<h1>聊天界面未找到</h1>"
+
+
+@app.get("/", response_class=HTMLResponse)
+async def launch_panel():
+    """启动面板"""
+    panel_path = os.path.join(os.path.dirname(__file__), "..", "ui界面文件", "启动面板.html")
+    if os.path.exists(panel_path):
+        with open(panel_path, "r", encoding="utf-8") as f:
+            return f.read()
+    return "<h1>启动面板未找到</h1>"
+
+
+@app.get("/api/monitor/logs")
+async def monitor_logs():
+    """返回最近 200 条调用记录"""
+    return {"total": len(recent_logs), "logs": list(recent_logs)}
+
+
+@app.post("/api/monitor/logs/clear")
+async def clear_monitor_logs():
+    """清空监控日志"""
+    count = len(recent_logs)
+    recent_logs.clear()
+    logger.info("监控日志已清空（共 %d 条）", count)
+    return {"status": "ok", "message": f"已清空 {count} 条日志"}
 
 
 @app.get("/api/health", response_model=HealthResponse)
@@ -131,7 +197,7 @@ async def health():
     return HealthResponse(
         status="ok",
         agent="RoomServiceAgent",
-        model="qwen3:8b (Ollama 本地)",
+        model="qwen35-4b (vLLM 服务器)",
         tools=[t.name for t in ALL_TOOLS],
     )
 

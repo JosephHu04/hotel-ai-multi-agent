@@ -6,8 +6,8 @@ Agent 性能测试套件
 """
 import sys, os, time, json
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "agent主体框架"))
-os.chdir(os.path.join(os.path.dirname(__file__), "agent主体框架"))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "agent主体框架"))
+os.chdir(os.path.join(os.path.dirname(__file__), "..", "agent主体框架"))
 
 from room_service_agent import room_service_graph, retriever
 from langchain_core.messages import HumanMessage

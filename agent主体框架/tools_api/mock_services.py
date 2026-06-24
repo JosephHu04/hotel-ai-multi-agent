@@ -28,7 +28,7 @@ def _check_room(room_number: str) -> Optional[str]:
     无效情况：空、N/A、过长（>6）、纯字母、看起来像 LLM 编的。
     """
     if not room_number or not room_number.strip():
-        return "错误：缺少房间号。请先向客人确认房间号后再调用此工具。"
+        return "错误：你没有问客人房间号就调了工具。请先向客人追问房间号，不要猜测。"
     room = room_number.strip()
     if room.upper() == "N/A":
         return "错误：房间号未知。请先向客人确认房间号后再调用此工具。"

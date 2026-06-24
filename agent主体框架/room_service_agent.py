@@ -17,7 +17,7 @@ ReAct 循环: Thought → Action → Observation → Thought → ... → Final A
 import os                                                        # 操作系统相关：读文件路径
 import json                                                       # JSON：对话记录持久化
 import logging                                                   # 日志：记录 agent 每一步做了什么
-import re                                                         # 正则：分词用
+import re                                                         # 正则：分词用 + 过滤 think 标签
 
 from typing import Annotated                                     # 类型标注：告诉 Python State 里字段怎么合并
 from typing_extensions import TypedDict                          # 类型标注：定义 State 的结构（有哪些字段）
@@ -29,7 +29,7 @@ from langgraph.prebuilt import ToolNode                          # ToolNode: 把
 from langgraph.checkpoint.memory import MemorySaver              # MemorySaver: 内存对话记忆
 
 # --- LangChain：消息类型 + LLM 客户端 ---
-from langchain_core.messages import HumanMessage, SystemMessage
+from langchain_core.messages import HumanMessage, SystemMessage, AIMessage
 #   HumanMessage  = 用户说的话
 #   SystemMessage = 系统指令（System Prompt）
 
@@ -178,8 +178,8 @@ def get_rag_retriever():
 # 第二部分：配置 & LLM 初始化
 # ============================================================
 
-OLLAMA_BASE_URL = "http://localhost:11434/v1"
-OLLAMA_MODEL = "qwen3:8b"
+VLLM_BASE_URL = "http://192.168.253.95:8013/v1"
+VLLM_MODEL = "qwen35-4b"
 
 # 缓存 System Prompt，启动时读一次
 _base_prompt = ""
@@ -190,19 +190,19 @@ if os.path.exists(_prompt_path):
 
 # --- LLM 实例 ---
 llm_with_tools = ChatOpenAI(
-    model=OLLAMA_MODEL,
+    model=VLLM_MODEL,
     temperature=0.5,
-    max_tokens=256,                       # 客房回复简短，256 足够
-    top_p=0.85,                           # 过滤离谱选词，保持回复稳定
-    api_key="ollama",
-    base_url=OLLAMA_BASE_URL,
-    # repeat_penalty 不被 Ollama OpenAI 接口支持，已移除
+    max_tokens=256,
+    top_p=0.85,
+    api_key="vllm",
+    base_url=VLLM_BASE_URL,
+    model_kwargs={"extra_body": {"chat_template_kwargs": {"enable_thinking": False}}},
 ).bind_tools(ALL_TOOLS)
 
 # --- 初始化 RAG 检索器（全局变量，启动时执行一次） ---
 retriever = get_rag_retriever()
 
-logger.info("LLM 已初始化: %s (Ollama 本地, 工具数=%d)", OLLAMA_MODEL, len(ALL_TOOLS))
+logger.info("LLM 已初始化: %s (vLLM 服务器, 工具数=%d)", VLLM_MODEL, len(ALL_TOOLS))
 logger.info("可用工具: %s", [t.name for t in ALL_TOOLS])
 
 
@@ -274,14 +274,16 @@ def agent_node(state: State) -> dict:
 # --- 路由函数 B：继续调工具？结束？ ---
 def should_continue(state: State) -> str:
     """
-    检查 LLM 的回复是否包含 tool_calls：
-      有 tool_calls → "tools"（执行工具，然后回到 agent）
-      没有         → "__end__"（对话结束，返回给客人）
-
-    这是整个 ReAct 循环的控制器。代码不做决策——
-    只看 LLM 有没有说要调工具。
+    ReAct 循环控制器。
+    有 tool_calls → 执行工具。但单次请求最多调 5 次工具，防止无限循环。
     """
     last_msg = state["messages"][-1]
+    # 统计本轮已调几次工具
+    tool_count = sum(1 for m in state["messages"]
+                     if hasattr(m, "tool_calls") and m.tool_calls)
+    if tool_count >= 5:
+        logger.warning("工具调用已达上限(%d次)，强制结束", tool_count)
+        return "__end__"
     if hasattr(last_msg, "tool_calls") and last_msg.tool_calls:
         return "tools"
     return "__end__"
@@ -337,7 +339,7 @@ def _load_sessions():
             try:
                 room_service_graph.update_state(config, {"messages": [
                     HumanMessage(content=m["content"]) if m["role"] == "user" else
-                    SystemMessage(content=m["content"])
+                    AIMessage(content=m["content"])
                     for m in messages
                 ]})
             except Exception:
@@ -398,7 +400,7 @@ def invoke_agent_structured(message: str, session_id: str = "default") -> dict:
             {"messages": [HumanMessage(content=message)]},
             config=config,
         )
-        reply = result["messages"][-1].content
+        reply = _strip_thinking(result["messages"][-1].content)
 
         # 只看本轮新消息中的工具调用，不碰历史
         tool_calls_made = []
@@ -412,17 +414,24 @@ def invoke_agent_structured(message: str, session_id: str = "default") -> dict:
         _save_sessions()  # 每次对话后自动持久化
         logger.info("会话[%s] 回复 (工具=%d)", session_id, len(tool_calls_made))
         return {"response_text": reply, "session_id": session_id, "tool_calls": tool_calls_made}
+    except RecursionError:
+        logger.error("会话[%s] 工具调用超限", session_id)
+        return {"response_text": "抱歉，处理您的请求时遇到了一些问题，请稍后再试或联系前台（电话：0000）。", "session_id": session_id, "tool_calls": []}
     except Exception as e:
         logger.error("会话[%s] 异常: %s", session_id, str(e), exc_info=True)
-        return {
-            "response_text": "非常抱歉，系统暂时遇到了一些问题。请致电前台（电话：0000），我们的工作人员会立即为您处理。",
-            "session_id": session_id, "tool_calls": [],
-        }
+        return {"response_text": "非常抱歉，系统暂时遇到了一些问题。请致电前台（电话：0000），我们的工作人员会立即为您处理。", "session_id": session_id, "tool_calls": []}
 
 
 def invoke_agent(message: str, session_id: str = "default") -> str:
     """最简调用接口，返回纯文本回复。内部调用 invoke_agent_structured。"""
     return invoke_agent_structured(message, session_id)["response_text"]
+
+
+def _strip_thinking(text: str) -> str:
+    """过滤 Qwen3 思考模式：去掉 </think> 之前的所有内容"""
+    if "</think>" in text:
+        text = text.split("</think>", 1)[1]
+    return text.strip()
 
 
 def clear_session(session_id: str) -> bool:
