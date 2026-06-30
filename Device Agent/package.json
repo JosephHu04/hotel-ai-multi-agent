@@ -1,0 +1,27 @@
+{
+  "name": "device-control-agent",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "chat": "node --env-file-if-exists=.env --import tsx src/cli.ts",
+    "eval:quality": "node --env-file-if-exists=.env --import tsx scripts/evaluate-quality.ts",
+    "eval:quick": "npm run typecheck && npm test && npm run eval:smoke",
+    "eval:raw": "node --env-file-if-exists=.env --import tsx scripts/evaluate-raw.ts",
+    "eval:regression": "node --env-file-if-exists=.env --import tsx scripts/evaluate-regression.ts",
+    "eval:smoke": "node --env-file-if-exists=.env --import tsx scripts/evaluate-smoke.ts",
+    "dataset:raw": "node --import tsx scripts/build-raw-test-cases.ts",
+    "start": "node --env-file-if-exists=.env --import tsx src/server.ts",
+    "web": "node --env-file-if-exists=.env --import tsx src/server.ts",
+    "test": "node --import tsx --test test/**/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0"
+  }
+}

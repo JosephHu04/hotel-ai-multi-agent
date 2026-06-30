@@ -1,0 +1,591 @@
+{
+  "meta": {
+    "restaurant": "客房送餐",
+    "currency": "SGD",
+    "service_charge_rate": 0.1,
+    "gst_rate": 0.0,
+    "last_updated": "2026-06-10",
+    "supply_hours": {
+      "breakfast": {
+        "start": "00:00",
+        "end": "23:59"
+      },
+      "regular": {
+        "start": "00:00",
+        "end": "23:59"
+      }
+    }
+  },
+  "ambiguity_rules": {
+    "薯条": [
+      "炸薯条",
+      "松露薯条"
+    ],
+    "fries": [
+      "炸薯条",
+      "松露薯条"
+    ],
+    "沙爹": [
+      "鸡肉沙爹",
+      "羊肉沙爹",
+      "混合沙爹"
+    ],
+    "satay": [
+      "鸡肉沙爹",
+      "羊肉沙爹",
+      "混合沙爹"
+    ],
+    "沙律": [
+      "经典凯撒沙拉",
+      "香脆面条沙爹鸡肉沙拉",
+      "柑橘烟熏三文鱼"
+    ],
+    "沙拉": [
+      "经典凯撒沙拉",
+      "香脆面条沙爹鸡肉沙拉",
+      "柑橘烟熏三文鱼"
+    ],
+    "salad": [
+      "经典凯撒沙拉",
+      "香脆面条沙爹鸡肉沙拉",
+      "柑橘烟熏三文鱼"
+    ],
+    "咖啡": [
+      "单份意式浓缩",
+      "双倍浓缩咖啡",
+      "美式咖啡"
+    ],
+    "coffee": [
+      "单份意式浓缩",
+      "双倍浓缩咖啡",
+      "美式咖啡"
+    ],
+    "浓缩": [
+      "单份意式浓缩",
+      "双倍浓缩咖啡"
+    ],
+    "茶": [
+      "伯爵茶",
+      "纯甘菊花"
+    ],
+    "tea": [
+      "伯爵茶",
+      "纯甘菊花"
+    ],
+    "早餐": [
+      "欧式早餐",
+      "本地早餐",
+      "活力早餐"
+    ],
+    "breakfast": [
+      "欧式早餐",
+      "本地早餐",
+      "活力早餐"
+    ],
+    "果汁": [
+      "苹果汁",
+      "葡萄柚汁",
+      "橙汁"
+    ],
+    "沙爹鸡": [
+      "鸡肉沙爹",
+      "香脆面条沙爹鸡肉沙拉"
+    ],
+    "沙爹鸡肉": [
+      "鸡肉沙爹",
+      "香脆面条沙爹鸡肉沙拉"
+    ],
+    "鸡沙爹": [
+      "鸡肉沙爹",
+      "香脆面条沙爹鸡肉沙拉"
+    ]
+  },
+  "addons": {
+    "冰饮": {
+      "price": 0.5,
+      "applicable_items": [
+        "双倍浓缩咖啡",
+        "美式咖啡"
+      ]
+    }
+  },
+  "categories": [
+    {
+      "id": "breakfast",
+      "name_zh": "早餐套餐",
+      "name_en": "Breakfast Sets",
+      "supply_slot": "breakfast",
+      "items": [
+        {
+          "id": "continental-breakfast",
+          "name_zh": "欧式早餐",
+          "name_en": "Continental Breakfast",
+          "price": 28.0,
+          "is_combo": true,
+          "description_zh": "含谷物碗、牛奶、果汁、饮品",
+          "combo_groups": [
+            {
+              "group_name": "谷物碗",
+              "required": true,
+              "multiple": false,
+              "options": [
+                {
+                  "label_zh": "什锦早餐",
+                  "value": "muesli"
+                },
+                {
+                  "label_zh": "玉米片",
+                  "value": "corn_flakes"
+                },
+                {
+                  "label_zh": "可可脆片",
+                  "value": "cocoa_crisp"
+                },
+                {
+                  "label_zh": "全麸麦片",
+                  "value": "all_bran"
+                },
+                {
+                  "label_zh": "Special K",
+                  "value": "special_k"
+                }
+              ]
+            },
+            {
+              "group_name": "牛奶",
+              "required": true,
+              "multiple": false,
+              "options": [
+                {
+                  "label_zh": "鲜牛奶",
+                  "value": "fresh_milk"
+                },
+                {
+                  "label_zh": "脱脂牛奶",
+                  "value": "skim_milk"
+                },
+                {
+                  "label_zh": "豆奶",
+                  "value": "soy_milk"
+                }
+              ]
+            },
+            {
+              "group_name": "果汁",
+              "required": true,
+              "multiple": false,
+              "options": [
+                {
+                  "label_zh": "橙汁",
+                  "value": "orange_juice"
+                },
+                {
+                  "label_zh": "葡萄柚汁",
+                  "value": "grapefruit_juice"
+                },
+                {
+                  "label_zh": "西瓜汁",
+                  "value": "watermelon_juice"
+                }
+              ]
+            },
+            {
+              "group_name": "饮品",
+              "required": true,
+              "multiple": false,
+              "options": [
+                {
+                  "label_zh": "咖啡",
+                  "value": "coffee"
+                },
+                {
+                  "label_zh": "茶",
+                  "value": "tea"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "local-breakfast",
+          "name_zh": "本地早餐",
+          "name_en": "Local Breakfast Set",
+          "price": 28.0,
+          "is_combo": true,
+          "description_zh": "含粥品、果汁、饮品",
+          "combo_groups": [
+            {
+              "group_name": "粥品",
+              "required": true,
+              "multiple": false,
+              "options": [
+                {
+                  "label_zh": "白粥",
+                  "value": "plain_congee"
+                },
+                {
+                  "label_zh": "鸡肉粥",
+                  "value": "chicken_congee"
+                }
+              ]
+            },
+            {
+              "group_name": "果汁",
+              "required": true,
+              "multiple": false,
+              "options": [
+                {
+                  "label_zh": "橙汁",
+                  "value": "orange_juice"
+                },
+                {
+                  "label_zh": "葡萄柚汁",
+                  "value": "grapefruit_juice"
+                },
+                {
+                  "label_zh": "西瓜汁",
+                  "value": "watermelon_juice"
+                }
+              ]
+            },
+            {
+              "group_name": "饮品",
+              "required": true,
+              "multiple": false,
+              "options": [
+                {
+                  "label_zh": "咖啡",
+                  "value": "coffee"
+                },
+                {
+                  "label_zh": "茶",
+                  "value": "tea"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "energy-breakfast",
+          "name_zh": "活力早餐",
+          "name_en": "Energy Breakfast",
+          "price": 34.0,
+          "is_combo": true,
+          "description_zh": "含果汁、饮品",
+          "combo_groups": [
+            {
+              "group_name": "果汁",
+              "required": true,
+              "multiple": false,
+              "options": [
+                {
+                  "label_zh": "橙汁",
+                  "value": "orange_juice"
+                },
+                {
+                  "label_zh": "葡萄柚汁",
+                  "value": "grapefruit_juice"
+                },
+                {
+                  "label_zh": "西瓜汁",
+                  "value": "watermelon_juice"
+                }
+              ]
+            },
+            {
+              "group_name": "饮品",
+              "required": true,
+              "multiple": false,
+              "options": [
+                {
+                  "label_zh": "咖啡",
+                  "value": "coffee"
+                },
+                {
+                  "label_zh": "茶",
+                  "value": "tea"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "soup",
+      "name_zh": "汤",
+      "name_en": "Soup",
+      "supply_slot": "regular",
+      "items": [
+        {
+          "id": "soup-of-the-day",
+          "name_zh": "每日例汤",
+          "name_en": "Soup of the Day",
+          "price": 12.0,
+          "description_zh": "主厨当日精选例汤"
+        }
+      ]
+    },
+    {
+      "id": "sides",
+      "name_zh": "配菜",
+      "name_en": "Sides",
+      "supply_slot": "regular",
+      "items": [
+        {
+          "id": "basmati-rice",
+          "name_zh": "印度香米",
+          "name_en": "Basmati Rice",
+          "price": 7.0,
+          "description_zh": "印度香米饭"
+        },
+        {
+          "id": "french-fries",
+          "name_zh": "炸薯条",
+          "name_en": "French Fries",
+          "price": 10.0,
+          "description_zh": "现炸薯条",
+          "tags": [
+            "素食"
+          ]
+        },
+        {
+          "id": "truffle-fries",
+          "name_zh": "松露薯条",
+          "name_en": "Truffle Fries",
+          "price": 12.0,
+          "description_zh": "黑松露油薯条",
+          "tags": [
+            "素食"
+          ]
+        },
+        {
+          "id": "mini-spring-rolls",
+          "name_zh": "迷你春卷",
+          "name_en": "Mini Spring Rolls",
+          "price": 12.0,
+          "description_zh": "酥炸迷你春卷",
+          "tags": [
+            "素食"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "salads",
+      "name_zh": "沙拉",
+      "name_en": "Salads",
+      "supply_slot": "regular",
+      "items": [
+        {
+          "id": "caesar-salad",
+          "name_zh": "经典凯撒沙拉",
+          "name_en": "Classic Caesar Salad",
+          "price": 20.0,
+          "description_zh": "罗马生菜，凯撒酱，帕玛森芝士，面包丁"
+        },
+        {
+          "id": "satay-chicken-salad",
+          "name_zh": "香脆面条沙爹鸡肉沙拉",
+          "name_en": "Crispy Noodle Satay Chicken Salad",
+          "price": 20.0,
+          "description_zh": "沙爹鸡肉，香脆面条，混合生菜",
+          "tags": [
+            "鸡肉",
+            "辣"
+          ]
+        },
+        {
+          "id": "citrus-smoked-salmon",
+          "name_zh": "柑橘烟熏三文鱼",
+          "name_en": "Citrus Smoked Salmon",
+          "price": 24.0,
+          "description_zh": "烟熏三文鱼，柑橘酱汁，混合生菜",
+          "tags": [
+            "海鲜"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "burgers-sandwiches",
+      "name_zh": "汉堡 & 三明治",
+      "name_en": "Burgers & Sandwiches",
+      "supply_slot": "regular",
+      "items": [
+        {
+          "id": "club-sandwich",
+          "name_zh": "总汇三明治",
+          "name_en": "Club Sandwich",
+          "price": 24.0,
+          "description_zh": "鸡肉、培根、生菜、番茄、蛋黄酱",
+          "tags": [
+            "猪肉",
+            "主食"
+          ]
+        },
+        {
+          "id": "cheese-beef-burger",
+          "name_zh": "芝士牛肉汉堡",
+          "name_en": "Cheese Beef Burger",
+          "price": 26.0,
+          "description_zh": "牛肉饼，芝士，生菜，番茄，薯条",
+          "tags": [
+            "牛肉",
+            "主食"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "local-delights",
+      "name_zh": "本地美食",
+      "name_en": "Local Delights",
+      "supply_slot": "regular",
+      "items": [
+        {
+          "id": "chicken-satay",
+          "name_zh": "鸡肉沙爹",
+          "name_en": "Chicken Satay",
+          "price": 22.0,
+          "description_zh": "12串炭烤鸡肉沙爹，花生酱",
+          "tags": [
+            "辣",
+            "鸡肉",
+            "主食"
+          ]
+        },
+        {
+          "id": "mutton-satay",
+          "name_zh": "羊肉沙爹",
+          "name_en": "Mutton Satay",
+          "price": 22.0,
+          "description_zh": "12串炭烤羊肉沙爹，花生酱",
+          "tags": [
+            "辣",
+            "主食"
+          ]
+        },
+        {
+          "id": "mixed-satay",
+          "name_zh": "混合沙爹",
+          "name_en": "Mixed Satay",
+          "price": 22.0,
+          "description_zh": "12串炭烤鸡肉+羊肉沙爹，花生酱",
+          "tags": [
+            "辣",
+            "鸡肉",
+            "主食"
+          ]
+        },
+        {
+          "id": "hainanese-chicken-rice",
+          "name_zh": "海南鸡饭",
+          "name_en": "Hainanese Chicken Rice",
+          "price": 24.0,
+          "description_zh": "白切鸡，鸡油饭，姜蓉，辣椒酱，黑酱油",
+          "tags": [
+            "主食"
+          ]
+        },
+        {
+          "id": "seafood-hor-fun",
+          "name_zh": "海鲜河粉",
+          "name_en": "Seafood Hor Fun",
+          "price": 26.0,
+          "description_zh": "鲜虾、鱿鱼、鱼片，宽河粉",
+          "tags": [
+            "海鲜",
+            "主食"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "coffee",
+      "name_zh": "咖啡",
+      "name_en": "Coffee",
+      "supply_slot": "regular",
+      "items": [
+        {
+          "id": "espresso-single",
+          "name_zh": "单份意式浓缩",
+          "name_en": "Single Espresso",
+          "price": 6.0,
+          "description_zh": "单份浓缩咖啡"
+        },
+        {
+          "id": "espresso-double",
+          "name_zh": "双倍浓缩咖啡",
+          "name_en": "Double Espresso",
+          "price": 9.0,
+          "description_zh": "双份浓缩咖啡",
+          "supports_addon": [
+            "冰饮"
+          ]
+        },
+        {
+          "id": "americano",
+          "name_zh": "美式咖啡",
+          "name_en": "Americano",
+          "price": 7.0,
+          "description_zh": "浓缩咖啡加热水",
+          "supports_addon": [
+            "冰饮"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tea",
+      "name_zh": "茶",
+      "name_en": "Tea",
+      "supply_slot": "regular",
+      "items": [
+        {
+          "id": "earl-grey",
+          "name_zh": "伯爵茶",
+          "name_en": "Earl Grey Tea",
+          "price": 6.0,
+          "description_zh": "经典伯爵红茶，壶装"
+        },
+        {
+          "id": "chamomile",
+          "name_zh": "纯甘菊花",
+          "name_en": "Chamomile Tea",
+          "price": 6.0,
+          "description_zh": "纯甘菊花茶，壶装"
+        }
+      ]
+    },
+    {
+      "id": "juice",
+      "name_zh": "果汁",
+      "name_en": "Juice",
+      "supply_slot": "regular",
+      "items": [
+        {
+          "id": "apple-juice",
+          "name_zh": "苹果汁",
+          "name_en": "Apple Juice",
+          "price": 8.0,
+          "description_zh": "100% 鲜榨苹果汁"
+        },
+        {
+          "id": "grapefruit-juice",
+          "name_zh": "葡萄柚汁",
+          "name_en": "Grapefruit Juice",
+          "price": 10.0,
+          "description_zh": "100% 鲜榨葡萄柚汁"
+        },
+        {
+          "id": "orange-juice",
+          "name_zh": "橙汁",
+          "name_en": "Orange Juice",
+          "price": 10.0,
+          "description_zh": "100% 鲜榨橙汁"
+        }
+      ]
+    }
+  ]
+}

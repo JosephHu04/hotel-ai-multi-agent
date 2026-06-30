@@ -1,0 +1,15 @@
+{
+  "name": "hotel-concierge",
+  "version": "4.0.0",
+  "description": "澳门威尼斯人酒店智能问询Agent — LangGraph状态图 + vLLM远程 + 增强关键词RAG",
+  "main": "engine/api-server.js",
+  "scripts": {
+    "start": "cd engine && node api-server.js",
+    "test": "cd _tests_ && node unit-test.js"
+  },
+  "engines": {
+    "node": ">=16"
+  },
+  "keywords": ["hotel", "agent", "langgraph", "rag", "llm"],
+  "license": "MIT"
+}

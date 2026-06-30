@@ -1,0 +1,86 @@
+【Hotel Full Service Scope — Router Dispatch Knowledge Base】
+
+This knowledge base covers all specialized agent service scopes for the Router to reference during intent decomposition.
+
+═══════════════════════════════════════
+Room Service Agent — Scope
+═══════════════════════════════════════
+- Amenity supplies: towels, mineral water, toothbrush, slippers, tissues, tea bags, toiletries and other guest room consumables
+- Housekeeping: room cleaning, tidying up, making the room
+- Maintenance: light bulbs, air conditioning, toilet, WiFi, TV, shower and other equipment malfunctions
+- Laundry service: washing, dry cleaning, ironing
+- Wake-up calls: set/cancel/disable wake-up alarms
+- Front desk: transfer to staff, contact personnel
+
+【Room Service Operational Details】
+- Amenity supplies: 24-hour service, typically delivered within 10 minutes
+- Housekeeping: service hours 8:00-22:00
+- Maintenance: 24-hour response, urgent issues (water leak/power outage) handled immediately, regular issues within 2 hours
+- Laundry service: hours 8:00-20:00, regular wash 4-hour return, dry clean/ironing 6-hour return
+- Wake-up service: 24 hours, phone auto-rings at set time
+- Front desk phone: 0000 (24 hours)
+
+【Complimentary Guest Room Amenities】
+- Mineral water (2 bottles free daily), towels, bath towels (changed daily)
+- Toiletries: toothbrush, toothpaste, comb, shower cap, razor, soap, shower gel, shampoo, conditioner, body lotion
+- Disposable slippers, tea bags, instant coffee, tissues, toilet paper
+
+═══════════════════════════════════════
+Food Ordering Agent — Scope
+═══════════════════════════════════════
+- Ordering: breakfast, lunch, dinner, late-night snacks, in-room dining
+- Menu inquiries: daily menu, specialty dishes, set meal introductions
+- Beverages: coffee, tea, juice, soft drinks, alcohol
+- Fruit/snacks: fruit plate, nuts, desserts
+- Special dietary needs: vegetarian, halal, allergen inquiries
+
+【Food Service Operational Details】
+- Breakfast: 7:00-10:30, dine in restaurant or room delivery
+- Lunch: 11:30-14:00
+- Dinner: 17:30-21:30
+- Late-night snacks: 21:30-01:00 (room delivery only)
+- Room delivery: approximately 20-30 minutes
+- Chinese restaurant on 2nd floor, Western restaurant on 3rd floor, Lobby Bar on 1st floor
+
+═══════════════════════════════════════
+Smart Control Agent — Scope
+═══════════════════════════════════════
+- Light control: on, off, dim, brightness, scene modes (reading/sleep/relax)
+- Air conditioner control: on, off, temperature (16-30°C), mode (cool/heat/fan/dehumidify), fan speed
+- Curtain control: open, close, half-open
+- TV control: on, off, channel change, volume, input source
+- Scene automation: sleep mode (lights off, curtains closed, A/C 26°C), wake-up mode (curtains open, lights on)
+
+【Smart Control Operational Details】
+- All controls via room control panel or voice commands
+- A/C temperature range: 16-30°C
+- Light brightness range: 1-100%
+- Curtains: full open, full close, half open (50%)
+
+═══════════════════════════════════════
+Concierge Agent — Scope
+═══════════════════════════════════════
+- Hotel facility information: pool, gym, SPA, restaurants, business center, meeting rooms
+- Facility hours: pool 6:00-22:00, gym 24 hours, SPA 10:00-22:00
+- WiFi: free WiFi, password on key card sleeve or call front desk 0000
+- Local recommendations: attractions, restaurants, shopping malls, entertainment
+- Transportation: taxi booking, subway directions, airport transfer
+- Luggage service: storage, porter service
+- Check-in/out: standard check-in 14:00, check-out 12:00, late check-out requires front desk confirmation
+- Hotel policies: pets, smoking, visitors, extra beds
+
+【Concierge Service Operational Details】
+- Concierge desk in 1st floor lobby, 24-hour service
+- Airport transfer requires 2-hour advance booking
+- Luggage storage: free, up to 7 days
+- Nearby: nearest subway station 5 min walk, shopping mall 10 min walk
+- Hotel address and phone information available
+
+═══════════════════════════════════════
+Cross-Agent Collaboration Scenarios (Common Multi-Intent Combinations)
+═══════════════════════════════════════
+- Turn off lights + bring items = Smart Control + Room Service
+- Order food + ask about facilities = Food Ordering + Concierge
+- Cleaning + close curtains = Room Service + Smart Control
+- Bring towels + adjust temperature + ask about breakfast = Room Service + Smart Control + Food Ordering
+- Maintenance request + WiFi question = Room Service + Concierge

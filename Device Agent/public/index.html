@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="使用千问 3.5 4B 驱动的酒店客房设备控制智能管家。"
+    />
+    <title>客房智能管家</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <main class="app-shell">
+      <aside class="side-panel" aria-label="房间设备状态">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" role="img">
+              <path d="M8 28V13l12-7 12 7v15" />
+              <path d="M4 31h32M14 31V20h12v11" />
+              <path d="M17 14h6" />
+            </svg>
+          </div>
+          <div>
+            <p class="eyebrow">HOTEL CONCIERGE</p>
+            <h1>客房智能管家</h1>
+          </div>
+        </div>
+
+        <section class="room-card">
+          <div>
+            <span class="room-label">当前客房</span>
+            <strong id="room-number">1208</strong>
+          </div>
+          <span class="online-badge"><i></i> 系统在线</span>
+        </section>
+
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">LIVE STATUS</p>
+            <h2>设备状态</h2>
+          </div>
+          <button
+            id="refresh-devices"
+            class="icon-button"
+            type="button"
+            aria-label="刷新设备状态"
+            title="刷新设备状态"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 11a8 8 0 1 0-2.3 5.7" />
+              <path d="M20 4v7h-7" />
+            </svg>
+          </button>
+        </div>
+
+        <div id="device-list" class="device-list" aria-live="polite">
+          <div class="device-skeleton"></div>
+          <div class="device-skeleton"></div>
+          <div class="device-skeleton"></div>
+        </div>
+
+        <button id="reset-devices" class="secondary-button" type="button">
+          恢复房间默认状态
+        </button>
+      </aside>
+
+      <section class="chat-panel">
+        <header class="chat-header">
+          <div>
+            <p class="eyebrow">ROOM 1208 · DEVICE CONTROL</p>
+            <h2>晚上好，需要为您调整什么？</h2>
+          </div>
+          <div class="header-actions">
+            <div class="model-badge" title="当前大语言模型">
+              <span class="model-gem"></span>
+              <span id="model-name">千问 3.5 4B</span>
+            </div>
+            <button id="new-chat" class="text-button" type="button">
+              新对话
+            </button>
+          </div>
+        </header>
+
+        <div id="chat-scroll" class="chat-scroll">
+          <div class="welcome-card">
+            <div class="welcome-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32">
+                <path d="M6 24h20M9 24V12l7-5 7 5v12M13 24v-7h6v7" />
+              </svg>
+            </div>
+            <p class="eyebrow">YOUR ROOM, YOUR WAY</p>
+            <h3>直接告诉我您的需求</h3>
+            <p>
+              我可以控制房间灯、卫生间灯、廊灯、床头灯、窗帘、空调、屏幕、音箱、请勿打扰、请即打扫和场景。
+              明确的客房设备指令会直接执行。
+            </p>
+          </div>
+
+          <div class="quick-actions" aria-label="常用指令">
+            <button type="button" data-prompt="打开灯">打开灯</button>
+            <button type="button" data-prompt="窗帘关一半">窗帘关一半</button>
+            <button type="button" data-prompt="空调调到24度">空调 24 度</button>
+            <button type="button" data-prompt="我要睡觉了">睡眠场景</button>
+            <button type="button" data-prompt="打开请勿打扰">请勿打扰</button>
+          </div>
+
+          <div id="messages" class="messages" aria-live="polite"></div>
+        </div>
+
+        <footer class="composer-wrap">
+          <form id="chat-form" class="composer">
+            <textarea
+              id="message-input"
+              rows="1"
+              maxlength="2000"
+              placeholder="例如：把灯调暗一点"
+              aria-label="输入客房设备请求"
+            ></textarea>
+            <button id="send-button" type="submit" aria-label="发送">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m5 12 14-7-4 14-3-6-7-1Z" />
+                <path d="m12 13 7-8" />
+              </svg>
+            </button>
+          </form>
+          <div class="composer-meta">
+            <span id="connection-status">正在连接客房系统...</span>
+            <span id="model-role">千问 3.5 4B 一次理解需求，系统负责校验执行</span>
+          </div>
+        </footer>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
