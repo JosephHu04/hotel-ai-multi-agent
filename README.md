@@ -65,7 +65,7 @@
 | **Team Member A** | 🍽️ Food Agent | Food ordering: menu browsing, cart management, multi-dish ordering, meal combos |
 | **Team Member B** | 🎤 ASR/TTS Agent | Voice services: FunASR speech-to-text + CosyVoice text-to-speech, bilingual |
 | **Team Member C** | 🔌 Device Agent | Device control: lights, AC, curtains, speakers, scene modes (TypeScript + LangGraph.js) |
-| **Team Member D** | 🛎️ Query Agent | Hotel concierge: facilities FAQ, recommendations, transport, weather (Node.js + LangGraph.js) |
+| **BocrieM11** | 🛎️ Query Agent | Hotel concierge: facilities FAQ, recommendations, transport, weather (Node.js + LangGraph.js) |
 
 ### Contribution Breakdown | 模块贡献明细
 
