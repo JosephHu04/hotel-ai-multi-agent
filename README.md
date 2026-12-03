@@ -12,6 +12,7 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-blue.svg)](https://www.typescriptlang.org/)
 [![LangGraph](https://img.shields.io/badge/LangGraph-0.2+-orange.svg)](https://langchain.com/langgraph)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![CI](https://github.com/JosephHu04/hotel-ai-multi-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/JosephHu04/hotel-ai-multi-agent/actions/workflows/ci.yml)
 
 ---
 
