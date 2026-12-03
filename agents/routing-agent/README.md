@@ -62,7 +62,7 @@ START → lang_detect → intent_classify ─┬→ dispatch ─┬→ direct_re
 ## 目录结构
 
 ```
-Routing agent/
+agents/routing-agent/
 ├── router_server.py              # FastAPI 服务器
 ├── router_agent.py               # LangGraph 流水线核心
 ├── 路由agent聊天面板.html         # 总控聊天 UI
@@ -113,7 +113,7 @@ Router 通过 HTTP POST 调用每个专业 Agent：
 ## 本地测试
 
 ```bash
-cd "Routing agent"
+cd agents/routing-agent
 python router_agent.py
 # 启动 Gradio 测试界面 → http://127.0.0.1:7860
 # 可不依赖任何子 Agent 在线，测试分解 + 融合逻辑

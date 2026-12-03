@@ -226,16 +226,16 @@ The Router has **two layers of routing**:
 ```
 hotel agent/
 │
-├── README.md                          # 📖 This file — project overview
-├── .env.example                       # 🔧 Environment variables template
-├── .gitignore                         # 🙈 Git ignore rules
+├── README.md                            # 📖 This file — project overview
+├── .env.example                         # 🔧 Environment variables template
+├── .gitignore                           # 🙈 Git ignore rules
 │
-├── Demand/                            # 📋 Requirements documents
+├── docs/demand/                         # 📋 Requirements documents
 │   └── BRD全表.md                     # Business Requirements Document (NLU post-processing spec + FoodAgent menu design)
 │                                      #   → A generic architecture reference, NOT company-confidential
 │                                      #   → 通用架构设计文档，非公司机密，可放心参考
 │
-├── Routing agent/                     # 🧭 Router — JosephHu04
+├── agents/routing-agent/                # 🧭 Router — JosephHu04
 │   ├── router_server.py               #   FastAPI server (:8080)
 │   ├── router_agent.py                #   LangGraph pipeline core
 │   ├── 路由agent聊天面板.html          #   Main chat panel UI
@@ -243,7 +243,7 @@ hotel agent/
 │   ├── prompts/                       #   System prompts (zh + en)
 │   └── knowledge/                     #   Hotel knowledge base (zh + en)
 │
-├── Service agent/                     # 🛏️ Room Service — JosephHu04
+├── agents/service-agent/                # 🛏️ Room Service — JosephHu04
 │   ├── server.py                      #   FastAPI server (:8000)
 │   ├── room_service_agent.py          #   LangGraph ReAct loop
 │   ├── requirements.txt               #   Python dependencies
@@ -252,7 +252,7 @@ hotel agent/
 │   ├── prompts/                       #   System prompts (zh + en)
 │   └── knowledge/                     #   Hotel knowledge base (zh + en)
 │
-├── food agent/                        # 🍽️ Food Ordering — Team Member A
+├── agents/food-agent/                   # 🍽️ Food Ordering — Team Member A
 │   ├── server.py                      #   FastAPI HTTP server (:8011)
 │   ├── main.py                        #   CLI interactive entry
 │   ├── agent.py / menu.py / cart.py   #   Core logic
@@ -260,7 +260,7 @@ hotel agent/
 │   ├── requirements.txt
 │   └── data/menu.json                 #   Menu database
 │
-├── ASR-TTS/                           # 🎤 Voice Service — Team Member B
+├── services/asr-tts/                    # 🎤 Voice Service — Team Member B
 │   ├── requirements.txt
 │   ├── .env.example
 │   ├── 部署说明.md                     #   Deployment guide (Chinese)
@@ -270,7 +270,7 @@ hotel agent/
 │       ├── language.py                #   Language detection
 │       └── services/asr.py tts.py     #   FunASR + CosyVoice
 │
-├── Device Agent/                      # 🔌 Device Control — Team Member C
+├── agents/device-agent/                 # 🔌 Device Control — Team Member C
 │   ├── README.md / Agent功能手册.md
 │   ├── package.json / tsconfig.json
 │   ├── .env.example
@@ -279,7 +279,7 @@ hotel agent/
 │       ├── server.ts                  #   HTTP server (:8100)
 │       └── agent/                     #   LangGraph agent core
 │
-└── Query-agent/                       # 🛎️ Concierge — Team Member D
+└── agents/query-agent/                  # 🛎️ Concierge — Team Member D
     └── hotel-concierge-deploy/
         ├── README.md / DEPLOY.md / VERSION.md
         ├── package.json
@@ -323,10 +323,10 @@ cp .env.example .env
 
 ```bash
 # Python dependencies (Router + Service + Food + ASR agents)
-pip install -r "Service agent/requirements.txt"
+pip install -r "agents/service-agent/requirements.txt"
 
 # Node.js dependencies (Device Agent — TypeScript)
-cd "Device Agent" && npm install && cd ..
+(cd agents/device-agent && npm install)
 
 # Concierge Agent requires NO npm install (pure Node.js built-in modules)
 ```
@@ -337,27 +337,27 @@ Open **6 terminal windows** and start each agent:
 
 ```bash
 # Terminal 1 — Room Service Agent (:8000)
-cd "Service agent"
+cd agents/service-agent
 python server.py
 
 # Terminal 2 — Router Agent (:8080)
-cd "Routing agent"
+cd agents/routing-agent
 python router_server.py
 
 # Terminal 3 — Food Agent (:8011) — Optional for core flow
-cd "food agent"
+cd agents/food-agent
 python server.py --port 8011
 
 # Terminal 4 — Device Agent (:8100) — Optional for core flow
-cd "Device Agent"
+cd agents/device-agent
 npm start
 
 # Terminal 5 — Concierge Agent (:3009) — Optional for core flow
-cd "Query-agent/hotel-concierge-deploy/engine"
+cd "agents/query-agent/hotel-concierge-deploy/engine"
 node api-server.js
 
 # Terminal 6 — Voice Agent (:9000) — Optional for core flow
-cd "ASR-TTS/voice_service"
+cd "services/asr-tts/voice_service"
 python main.py
 ```
 
@@ -436,7 +436,7 @@ source venv/bin/activate   # Linux/macOS
 # venv\Scripts\activate    # Windows
 
 # Install Python dependencies
-pip install -r "Service agent/requirements.txt"
+pip install -r "agents/service-agent/requirements.txt"
 
 # This installs:
 #   - langgraph, langchain-openai, langchain-core
@@ -448,14 +448,14 @@ pip install -r "Service agent/requirements.txt"
 
 ```bash
 # Device Agent (TypeScript)
-cd "Device Agent"
+cd agents/device-agent
 npm install          # Install TypeScript dependencies
 npm run build        # Compile TypeScript → JavaScript
 cd ..
 
 # Concierge Agent (JavaScript)
 # No npm install needed! Uses only Node.js built-in modules.
-cd "Query-agent/hotel-concierge-deploy/engine"
+cd "agents/query-agent/hotel-concierge-deploy/engine"
 node api-server.js   # Starts immediately
 ```
 
@@ -467,7 +467,7 @@ For production, use **PM2** to manage the Node.js agents:
 npm install -g pm2
 
 # Deploy Concierge Agent
-cd "Query-agent/hotel-concierge-deploy/engine"
+cd "agents/query-agent/hotel-concierge-deploy/engine"
 pm2 start ecosystem.config.js
 pm2 save
 pm2 startup   # Auto-start on boot
@@ -485,7 +485,7 @@ After=network.target
 [Service]
 Type=simple
 User=hotel
-WorkingDirectory=/opt/hotel-agent/Routing agent
+WorkingDirectory=/opt/hotel-agent/agents/routing-agent
 ExecStart=/opt/hotel-agent/venv/bin/python router_server.py
 Restart=always
 
@@ -628,7 +628,7 @@ All specialized agents implement a `POST /api/chat` (or equivalent) endpoint:
 
 This project is a **living textbook** for modern AI application development. Here's what each module teaches:
 
-### 🧭 From the Router Agent (`Routing agent/`)
+### 🧭 From the Router Agent (`agents/routing-agent/`)
 
 | Topic | File | What to study |
 |-------|------|---------------|
@@ -639,7 +639,7 @@ This project is a **living textbook** for modern AI application development. Her
 | **Bilingual LLM pipeline** | `router_agent.py` → full graph | How to switch prompts, knowledge bases, and validation rules based on detected language |
 | **Defense in depth for LLMs** | `router_agent.py` → `_validate_and_correct_routing` | Regex-based fallback rules to catch LLM routing errors |
 
-### 🛏️ From the Room Service Agent (`Service agent/`)
+### 🛏️ From the Room Service Agent (`agents/service-agent/`)
 
 | Topic | File | What to study |
 |-------|------|---------------|
@@ -648,7 +648,7 @@ This project is a **living textbook** for modern AI application development. Her
 | **RAG with TF-IDF** | `room_service_agent.py` → `SimpleRetriever` | Build a pure-Python retriever: tokenization → TF-IDF vectors → cosine similarity → top-k |
 | **Conversation persistence** | `room_service_agent.py` → `_load_sessions/_save_sessions` | MemorySaver + JSON file: how to survive server restarts without a database |
 
-### 🔌 From the Device Agent (`Device Agent/`)
+### 🔌 From the Device Agent (`agents/device-agent/`)
 
 | Topic | What to study |
 |-------|---------------|
@@ -656,7 +656,7 @@ This project is a **living textbook** for modern AI application development. Her
 | **IoT device abstraction** | How to model lights, AC, curtains as typed objects with validation |
 | **Scene mode orchestration** | Compound actions (e.g., "movie mode": lights→dim, curtains→close, AC→comfort) |
 
-### 🛎️ From the Concierge Agent (`Query-agent/`)
+### 🛎️ From the Concierge Agent (`agents/query-agent/`)
 
 | Topic | What to study |
 |-------|---------------|
@@ -664,7 +664,7 @@ This project is a **living textbook** for modern AI application development. Her
 | **Keyword RAG with synonyms** | 21-group synonym dictionary + N-gram matching — practical RAG without embeddings |
 | **LangGraph.js state machine** | classify → execute → generate three-node architecture in JavaScript |
 
-### 🎤 From the Voice Agent (`ASR-TTS/`)
+### 🎤 From the Voice Agent (`services/asr-tts/`)
 
 | Topic | What to study |
 |-------|---------------|
@@ -691,7 +691,7 @@ This project is a **living textbook** for modern AI application development. Her
 ### Easy (1-2 hours)
 
 - **Add a new hotel service** — Add an `AgentConfig` to `DEFAULT_AGENTS` in `router_agent.py`. Implement a `POST /api/chat` endpoint. Done.
-- **Customize the menu** — Edit `food agent/data/menu.json`. The Food Agent reads from it at startup.
+- **Customize the menu** — Edit `agents/food-agent/data/menu.json`. The Food Agent reads from it at startup.
 - **Add a new language** — Create `system_prompt_ja.txt` + `hotel_services_ja.txt`. Add a regex pattern to `detect_language()`.
 
 ### Medium (1-2 days)
@@ -723,7 +723,7 @@ A: No. The Router + Room Service Agent is the minimum. Other agents are optional
 A: Yes. Any OpenAI-compatible API works. Set `VLLM_BASE_URL` and `VLLM_MODEL` in `.env` to your model.
 
 **Q: How do I add a new agent?**  
-A: Add an `AgentConfig` entry in `Routing agent/router_agent.py` → `DEFAULT_AGENTS` list. The Router will automatically include it.
+A: Add an `AgentConfig` entry in `agents/routing-agent/router_agent.py` → `DEFAULT_AGENTS` list. The Router will automatically include it.
 
 **Q: Is the conversation data private?**  
 A: Conversations are stored in `conversations.json` locally. Call `DELETE /api/sessions/{id}` to clear a guest's history upon checkout.
@@ -732,7 +732,7 @@ A: Conversations are stored in `conversations.json` locally. Call `DELETE /api/s
 A: The architecture supports it. Add a language-specific system prompt and knowledge base file, following the `_en.txt` pattern.
 
 **Q: Is the BRD (Business Requirements Document) confidential?**  
-A: No. The `Demand/BRD全表.md` is a **generic NLU post-processing architecture specification** — it describes a framework for intent/slot/entity normalization, not any specific hotel's trade secrets. The menu prices are example data. It's included here as a reference for how we approached requirements analysis.
+A: No. The `docs/demand/BRD全表.md` is a **generic NLU post-processing architecture specification** — it describes a framework for intent/slot/entity normalization, not any specific hotel's trade secrets. The menu prices are example data. It's included here as a reference for how we approached requirements analysis.
 
 ---
 
