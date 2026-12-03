@@ -5,6 +5,8 @@
 > Guests speak naturally → automatic intent decomposition → parallel agent dispatch → fused natural response.  
 > 五星级酒店客房 AI 系统，客人自然语言一句话 → 自动拆解、并行分发、融合回复。
 
+> 🔗 **姊妹项目 / Sibling project**：本仓 `agents/service-agent/` 源自 [hotel-room-service-agent](https://github.com/JosephHu04/hotel-room-service-agent) —— 那是一个单 Agent 版的完整演进史（v1 基础框架 → v2 云端 → v3 本地化，5 个版本留档）；本仓是它扩展成 6 Agent 协作系统后的团队版本。
+
 [![Python](https://img.shields.io/badge/Python-3.10+-blue.svg)](https://python.org)
 [![Node.js](https://img.shields.io/badge/Node.js-18+-green.svg)](https://nodejs.org)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-blue.svg)](https://www.typescriptlang.org/)
